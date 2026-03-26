@@ -1,0 +1,149 @@
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  padding: 28px;
+  overflow: hidden;
+}
+
+.app-shell.terminal {
+  background:
+    radial-gradient(circle at top right, rgba(74, 198, 255, 0.18), transparent 24%),
+    radial-gradient(circle at bottom left, rgba(16, 245, 221, 0.12), transparent 25%),
+    linear-gradient(145deg, #041017 0%, #07161f 38%, #03131b 100%);
+}
+
+.app-shell.dashboard {
+  background:
+    radial-gradient(circle at top left, rgba(255, 160, 210, 0.28), transparent 25%),
+    radial-gradient(circle at right, rgba(255, 111, 181, 0.22), transparent 24%),
+    linear-gradient(150deg, #fff4fa 0%, #ffeef7 40%, #fff9fc 100%);
+}
+
+.app-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.intro-band {
+  position: relative;
+  z-index: 1;
+  max-width: 1380px;
+  margin: 0 auto 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+
+.intro-band h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3.2rem);
+  line-height: 1.05;
+}
+
+.intro-band p {
+  max-width: 760px;
+  margin: 12px 0 0;
+  line-height: 1.65;
+}
+
+.app-shell.terminal .intro-band h1,
+.app-shell.terminal .intro-band p,
+.app-shell.terminal .intro-kicker {
+  color: #dffcff;
+}
+
+.app-shell.dashboard .intro-band h1 {
+  color: #78184f;
+}
+
+.app-shell.dashboard .intro-band p,
+.app-shell.dashboard .intro-kicker {
+  color: #92406b;
+}
+
+.intro-kicker {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+}
+
+.app-shell.terminal .mode-toggle {
+  background: rgba(7, 27, 39, 0.72);
+  border: 1px solid rgba(90, 232, 255, 0.18);
+}
+
+.app-shell.dashboard .mode-toggle {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(240, 150, 191, 0.35);
+  box-shadow: 0 22px 50px rgba(223, 145, 182, 0.18);
+}
+
+.mode-toggle button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.mode-toggle button:hover {
+  transform: translateY(-1px);
+}
+
+.app-shell.terminal .mode-toggle button {
+  background: transparent;
+  color: #9ccfd8;
+}
+
+.app-shell.terminal .mode-toggle button.active {
+  background: linear-gradient(135deg, #16d4ff 0%, #0ee8b7 100%);
+  color: #041017;
+  box-shadow: 0 8px 24px rgba(22, 212, 255, 0.3);
+}
+
+.app-shell.dashboard .mode-toggle button {
+  background: transparent;
+  color: #8d4e71;
+}
+
+.app-shell.dashboard .mode-toggle button.active {
+  background: linear-gradient(135deg, #ff73bc 0%, #ff9dd2 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(255, 115, 188, 0.3);
+}
+
+@media (max-width: 940px) {
+  .app-shell {
+    padding: 18px;
+  }
+
+  .intro-band {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mode-toggle {
+    align-self: flex-start;
+    flex-wrap: wrap;
+  }
+}
