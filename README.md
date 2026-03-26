@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CV Admin React Fixed
 
 ## Installation
@@ -17,3 +18,7 @@ npm run preview
 - CSS séparé
 - Mode terminal interactif
 - Mode dashboard admin rose
+=======
+# cv-admin-dashboard-
+cv avec design inspiré terminal et dashboard pour refléter mon côté administratrice des systèmes et réseaux
+>>>>>>> f66d3c4e0a4bb179d30479e29dc77782a245660b
